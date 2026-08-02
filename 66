@@ -1,0 +1,26 @@
+-- 1. รันสคริปต์หลักของคุณ
+loadstring(game:HttpGet('https://raw.githubusercontent.com/hermanos-dev/hermanos-hub/refs/heads/main/BlockSpin/blockspin-pvp.lua'))()
+
+-- 2. ฟังก์ชันล่องหน (ปรับความโปร่งใสของตัวละคร + ซ่อน GUI บนตัว)
+local function setInvisible(invisible)
+    local LocalPlayer = game:GetService("Players").LocalPlayer
+    local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    
+    if Character then
+        for _, part in ipairs(Character:GetDescendants()) do
+            -- ปรับความโปร่งใสของส่วนต่างๆ ในร่างกาย
+            if part:IsA("BasePart") or part:IsA("Decal") then
+                if part.Name ~= "HumanoidRootPart" then
+                    part.Transparency = invisible and 1 or 0
+                end
+            end
+            -- ซ่อนป้ายชื่อ หรือ BillboardGui ต่างๆ บนหัว
+            if part:IsA("BillboardGui") or part:IsA("SurfaceGui") then
+                part.Enabled = not invisible
+            end
+        end
+    end
+end
+
+-- เรียกใช้งานฟังก์ชัน (true = ล่องหน, false = กลับมามองเห็นปกติ)
+setInvisible(true)
